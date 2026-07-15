@@ -1,26 +1,379 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-midnight-navy: #0a0f2c;
+  --color-royal-blue: #2b3b8c;
+  --color-champagne-gold: #d4b96a;
+  --color-deep-black: #050810;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Reset & Base ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Hide native cursor everywhere so CustomCursor renders */
+@media (pointer: fine) {
+  *, a, button { cursor: none !important; }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0a0f2c;
+  color: #ffffff;
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ─── Scroll Progress Bar ───────────────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d4b96a, #f5e1a4, #d4b96a);
+  z-index: 9999;
+  transform-origin: left;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ─── Floating WhatsApp ─────────────────────────────────────────────────── */
+.whatsapp-float {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 1.75rem;
+  z-index: 900;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(37, 211, 102, 0.45);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 32px rgba(37, 211, 102, 0.6);
+}
+
+/* ─── Sticky CTA Banner ─────────────────────────────────────────────────── */
+.sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 800;
+  background: rgba(10, 15, 44, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(212, 185, 106, 0.2);
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.4s ease;
+}
+.sticky-cta.hidden {
+  transform: translateY(100%);
+}
+.sticky-cta-text {
+  font-size: 0.92rem;
+  color: rgba(201, 209, 232, 0.85);
+  font-weight: 400;
+}
+.sticky-cta-text strong {
+  color: #d4b96a;
+  font-weight: 700;
+}
+.sticky-cta-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+.sticky-cta-btn-primary {
+  padding: 0.55rem 1.5rem;
+  border-radius: 2rem;
+  background: linear-gradient(135deg, #d4b96a, #f5e1a4, #d4b96a);
+  color: #0a0f2c;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: box-shadow 0.25s, transform 0.2s;
+  white-space: nowrap;
+}
+.sticky-cta-btn-primary:hover {
+  box-shadow: 0 0 28px rgba(212, 185, 106, 0.5);
+  transform: scale(1.04);
+}
+.sticky-cta-btn-secondary {
+  padding: 0.55rem 1.5rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(212, 185, 106, 0.4);
+  background: rgba(212, 185, 106, 0.08);
+  color: #d4b96a;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s;
+  white-space: nowrap;
+}
+.sticky-cta-btn-secondary:hover {
+  background: rgba(212, 185, 106, 0.16);
+  transform: scale(1.04);
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+.sticky-cta-close {
+  background: none;
+  border: none;
+  color: rgba(201, 209, 232, 0.4);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.2rem;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+.sticky-cta-close:hover {
+  color: rgba(201, 209, 232, 0.8);
+}
+
+/* ─── Back-to-Top ───────────────────────────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 9rem;
+  right: 1.75rem;
+  z-index: 900;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(212, 185, 106, 0.12);
+  border: 1px solid rgba(212, 185, 106, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #d4b96a;
+  font-size: 1.1rem;
+  transition: opacity 0.3s, transform 0.25s, background 0.25s;
+  opacity: 0;
+  pointer-events: none;
+}
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  background: rgba(212, 185, 106, 0.2);
+  transform: translateY(-3px);
+}
+
+/* ─── Mobile Nav fix ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-desktop-links {
+    display: none !important;
+  }
+  .nav-hamburger {
+    display: flex !important;
+  }
+}
+
+/* ─── Testimonials ──────────────────────────────────────────────────────── */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 185, 106, 0.14);
+  border-radius: 1.25rem;
+  padding: 2.5rem;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.testimonial-card:hover {
+  border-color: rgba(212, 185, 106, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(212, 185, 106, 0.1);
+  transform: translateY(-4px);
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 18px rgba(212, 185, 106, 0.3); }
+  50%       { box-shadow: 0 0 36px rgba(212, 185, 106, 0.55); }
+}
+.pulse-gold {
+  animation: pulse-gold 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #d4b96a 0%, #f5e1a4 40%, #d4b96a 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(212, 185, 106, 0.3);
+  color: #fff;
+}
+
+/* ─── Aurora background (animated gradient mesh) ────────────────────────── */
+@keyframes aurora {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.aurora-bg {
+  background: linear-gradient(125deg, #060b20, #0a0f2c, #1a1060, #0a0f2c, #050810);
+  background-size: 300% 300%;
+  animation: aurora 18s ease infinite;
+}
+
+/* ─── Text clip gradient utility ────────────────────────────────────────── */
+.text-gold {
+  background: linear-gradient(135deg, #d4b96a, #f5e1a4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Perspective container for TiltCard ────────────────────────────────── */
+.tilt-scene {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+/* ─── GSAP reveal helpers ────────────────────────────────────────────────── */
+.gsap-hidden {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* ─── Marquee (scrolling ticker) ────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Shimmer sweep (heading text) ─────────────────────────────────────── */
+@keyframes shimmer-sweep {
+  0%   { background-position: -300% center; }
+  100% { background-position:  300% center; }
+}
+.shimmer-heading {
+  background: linear-gradient(
+    105deg,
+    #ffffff 20%,
+    #d4b96a 38%,
+    #f5e1a4 50%,
+    #d4b96a 62%,
+    #ffffff 80%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-sweep 5s linear infinite;
+}
+.shimmer-heading-gold {
+  background: linear-gradient(
+    105deg,
+    #d4b96a 0%,
+    #f5e1a4 30%,
+    #fff8e7 50%,
+    #f5e1a4 70%,
+    #d4b96a 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-sweep 4s linear infinite;
+}
+
+/* ─── Float bob (hero bubbles) ──────────────────────────────────────────── */
+@keyframes float-a { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes float-b { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes float-c { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+@keyframes float-d { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* ─── Ring pulse after fill ─────────────────────────────────────────────── */
+@keyframes ring-glow-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(212,185,106,0.5); }
+  70%  { box-shadow: 0 0 0 14px rgba(212,185,106,0); }
+  100% { box-shadow: 0 0 0 0 rgba(212,185,106,0); }
+}
+.ring-pulse { animation: ring-glow-pulse 1s ease-out forwards; }
+
+/* ─── Hero floating bubbles — hidden on mobile ──────────────────────────── */
+.hero-bubble { display: none; pointer-events: none; }
+@media (min-width: 1200px) { .hero-bubble { display: block; } }
+
+/* ─── Clip-path image reveal ────────────────────────────────────────────── */
+.img-clip-start { clip-path: inset(100% 0 0 0); }
+
+/* ─── Blinking cursor ───────────────────────────────────────────────────── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+/* ─── Scan line sweep ───────────────────────────────────────────────────── */
+@keyframes scan-line {
+  0%   { top: -10%; }
+  100% { top: 110%; }
+}
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212,185,106,0.35), transparent);
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+}
+
+/* ─── Rotating gradient ring ────────────────────────────────────────────── */
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spin-ring { animation: spin-ring 12s linear infinite; }
+
+/* ─── Counter digit flip ────────────────────────────────────────────────── */
+@keyframes digit-flip {
+  0%   { transform: rotateX(90deg); opacity:0; }
+  100% { transform: rotateX(0deg);  opacity:1; }
+}
+.digit-flip { animation: digit-flip 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+
