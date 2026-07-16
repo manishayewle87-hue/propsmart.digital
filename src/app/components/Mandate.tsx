@@ -59,7 +59,7 @@ export default function Mandate() {
   return (
     <section
       id="mandate"
-      style={{ background: "linear-gradient(180deg,#050810 0%,#0a0f2c 100%)", padding: "120px 2rem", position: "relative", overflow: "hidden" }}
+      style={{ background: "linear-gradient(180deg,#050810 0%,#0a0f2c 100%)", padding: "clamp(60px, 10vw, 120px) clamp(1.25rem, 4vw, 2rem)", position: "relative", overflow: "hidden" }}
     >
       {/* Accent orb */}
       <div style={{ position: "absolute", bottom: "-5%", left: "-8%", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle,rgba(212,185,106,0.07) 0%,transparent 70%)", filter: "blur(60px)", pointerEvents: "none" }} aria-hidden="true" />

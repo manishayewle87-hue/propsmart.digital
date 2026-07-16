@@ -74,7 +74,7 @@ export default function ProjectShowcase() {
   return (
     <section
       id="projects"
-      style={{ background: "linear-gradient(180deg,#050810 0%,#0a0f2c 100%)", padding: "120px 2rem", position: "relative", overflow: "hidden" }}
+      style={{ background: "linear-gradient(180deg,#050810 0%,#0a0f2c 100%)", padding: "clamp(60px, 10vw, 120px) clamp(1.25rem, 4vw, 2rem)", position: "relative", overflow: "hidden" }}
     >
       {/* Glow orb */}
       <div style={{ position: "absolute", top: "8%", left: "50%", transform: "translateX(-50%)", width: 900, height: 400, borderRadius: "50%", background: "radial-gradient(ellipse,rgba(212,185,106,0.05) 0%,transparent 70%)", filter: "blur(80px)", pointerEvents: "none" }} aria-hidden="true" />

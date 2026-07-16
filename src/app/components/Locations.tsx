@@ -40,7 +40,7 @@ export default function Locations() {
   return (
     <section
       id="locations"
-      style={{ background: "linear-gradient(180deg,#0a0f2c 0%,#050810 100%)", padding: "120px 2rem", position: "relative", overflow: "hidden" }}
+      style={{ background: "linear-gradient(180deg,#0a0f2c 0%,#050810 100%)", padding: "clamp(60px, 10vw, 120px) clamp(1.25rem, 4vw, 2rem)", position: "relative", overflow: "hidden" }}
     >
       <div style={{ position: "absolute", top: "20%", right: "-5%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle,rgba(43,59,140,0.28) 0%,transparent 70%)", filter: "blur(60px)", pointerEvents: "none" }} aria-hidden="true" />
 

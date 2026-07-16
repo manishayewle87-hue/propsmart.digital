@@ -57,7 +57,7 @@ export default function ComparisonInfographic() {
       id="comparison"
       style={{
         position: "relative",
-        padding: "120px 2rem",
+        padding: "clamp(60px, 10vw, 120px) clamp(1.25rem, 4vw, 2rem)",
         overflow: "hidden",
         background: "#0a0f2c"
       }}

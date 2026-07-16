@@ -241,7 +241,7 @@ export default function StatsInfographic() {
   }, []);
 
   return (
-    <section id="stats-infographic" style={{ position: "relative", padding: "120px 2rem", overflow: "hidden" }}>
+    <section id="stats-infographic" style={{ position: "relative", padding: "clamp(60px, 10vw, 120px) clamp(1.25rem, 4vw, 2rem)", overflow: "hidden" }}>
       {/* Skyline BG */}
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         <img src="/skyline.jpg" alt="" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%" }} />

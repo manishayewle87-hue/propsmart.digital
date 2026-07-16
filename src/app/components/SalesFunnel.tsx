@@ -89,7 +89,7 @@ export default function SalesFunnel() {
   return (
     <section
       id="sales-funnel"
-      style={{ background: "linear-gradient(180deg,#0a0f2c 0%,#050810 100%)", padding: "120px 2rem", position: "relative", overflow: "hidden" }}
+      style={{ background: "linear-gradient(180deg,#0a0f2c 0%,#050810 100%)", padding: "clamp(60px, 10vw, 120px) clamp(1.25rem, 4vw, 2rem)", position: "relative", overflow: "hidden" }}
     >
       {/* Subtle BG image */}
       <div style={{ position: "absolute", inset: 0 }}>
